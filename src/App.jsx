@@ -11,7 +11,16 @@ export default function App() {
     const [data, setData] = useState(null)
     const [playId, setPlayId] = useState(0)
     const [started, setStarted] = useState(false)
+    const [minimumTimePassed, setMinimumTimePassed] = useState(false)
     const audioRef = useRef(null)
+
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setMinimumTimePassed(true)
+        }, 5000)
+
+        return () => clearTimeout(timer)
+    }, [])
 
     useEffect(() => {
         loadFonts().then((stacks) => {
@@ -61,6 +70,7 @@ export default function App() {
             document.removeEventListener('visibilitychange', handleVisibility)
         }
     }, [started])
+
     const begin = async () => {
         const audio = audioRef.current
         audio.currentTime = 126
@@ -73,6 +83,7 @@ export default function App() {
             console.error('Audio playback failed:', error)
         }
     }
+
     return (
         <div className="app-shell">
             <audio
@@ -87,14 +98,14 @@ export default function App() {
                 }}
             />
 
-            {!data && (
+            {(!data || !minimumTimePassed) && (
                 <div className="loading-screen">
                     <div className="loading-glow" />
                     <p>Something beautiful is taking shape...</p>
                 </div>
             )}
 
-            {data && !started && (
+            {data && minimumTimePassed && !started && (
                 <div className="loading-screen">
                     <div className="loading-glow" />
                     <button className="begin-button" onClick={begin}>
