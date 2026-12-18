@@ -77,7 +77,7 @@ export default function App() {
         <div className="app-shell">
             <audio
                 ref={audioRef}
-                src="/angel.mp3"
+                src={`${import.meta.env.BASE_URL}angel.mp3`}
                 preload="auto"
                 onEnded={() => {
                     const audio = audioRef.current
